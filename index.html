@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Umair — Software Engineer</title>
+    <meta name="description" content="Mohammed Umair, software engineer specializing in full-stack development and system design.">
+    <meta name="author" content="Mohammed Umair">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mohammed Umair — Software Engineer">
+    <meta property="og:description" content="Software engineer specializing in full-stack development and system design.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:title" content="Mohammed Umair — Software Engineer">
+    <meta property="twitter:description" content="Software engineer specializing in full-stack development and system design.">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP and ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+    
+    <!-- 3D Background Canvas -->
+    <canvas id="three-canvas"></canvas>
+    
+    <!-- SVG Morphing Backgrounds -->
+    <svg id="morphing-bg" class="morphing-background" viewBox="0 0 1200 800" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#D3DAD9;stop-opacity:0.1"/>
+                <stop offset="100%" style="stop-color:#715A5A;stop-opacity:0.05"/>
+            </linearGradient>
+        </defs>
+        <path id="morphing-path" d="M0,400 C300,100 600,700 1200,300 L1200,800 L0,800 Z" fill="url(#bgGradient)">
+            <animate attributeName="d" dur="20s" repeatCount="indefinite" 
+                values="M0,400 C300,100 600,700 1200,300 L1200,800 L0,800 Z;
+                        M0,300 C300,600 600,100 1200,500 L1200,800 L0,800 Z;
+                        M0,500 C300,200 600,600 1200,200 L1200,800 L0,800 Z;
+                        M0,400 C300,100 600,700 1200,300 L1200,800 L0,800 Z"/>
+        </path>
+    </svg>
+    
+    <!-- Animated Geometric Patterns -->
+    <svg class="geometric-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <pattern id="trianglePattern" patternUnits="userSpaceOnUse" width="20" height="20">
+            <polygon points="10,2 18,16 2,16" fill="#37353E" opacity="0.03">
+                <animateTransform attributeName="transform" attributeType="XML" type="rotate" 
+                    values="0 10 10;360 10 10" dur="30s" repeatCount="indefinite"/>
+            </polygon>
+        </pattern>
+        <rect width="100%" height="100%" fill="url(#trianglePattern)"/>
+    </svg>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">
+                <span class="loading-letter">L</span>
+                <span class="loading-letter">o</span>
+                <span class="loading-letter">a</span>
+                <span class="loading-letter">d</span>
+                <span class="loading-letter">i</span>
+                <span class="loading-letter">n</span>
+                <span class="loading-letter">g</span>
+            </div>
+            <div class="loading-progress">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <a href="#intro" class="nav-brand">
+            <svg class="nav-logo" width="24" height="24" viewBox="0 0 24 24">
+                <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5" fill="none" stroke="currentColor" stroke-width="1">
+                    <animateTransform attributeName="transform" attributeType="XML" type="rotate" 
+                        values="0 12 12;360 12 12" dur="20s" repeatCount="indefinite"/>
+                </polygon>
+                <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.7"/>
+            </svg>
+            Mohammed Umair
+        </a>
+        <div class="nav-links">
+            <a href="#about" class="nav-link">
+                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <path d="M12,16 L12,12 M12,8 L12,8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                About
+            </a>
+            <a href="#work" class="nav-link">
+                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <path d="M8,4 L8,2 C8,1.4 8.4,1 9,1 L15,1 C15.6,1 16,1.4 16,2 L16,4" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                Work
+            </a>
+            <a href="#contact" class="nav-link">
+                <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24">
+                    <path d="M4,4 L20,4 C21.1,4 22,4.9 22,6 L22,18 C22,19.1 21.1,20 20,20 L4,20 C2.9,20 2,19.1 2,18 L2,6 C2,4.9 2.9,4 4,4 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                Contact
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="intro" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-line">
+                        <span class="hero-word">Mohammed</span>
+                        <span class="hero-word">Umair</span>
+                    </span>
+                </h1>
+                <p class="tagline" data-text="Software engineer building scalable systems and elegant solutions.">
+                    <span class="tagline-text"></span>
+                </p>
+                <div class="hero-cta">
+                    <a href="#work" class="cta-button" data-magnetic>
+                        <span class="cta-text">Explore My Work</span>
+                        <div class="cta-ripple"></div>
+                    </a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <svg class="scroll-svg" width="20" height="60" viewBox="0 0 20 60">
+                    <rect x="8" y="10" width="4" height="40" rx="2" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="10" cy="20" r="2" fill="currentColor">
+                        <animate attributeName="cy" values="20;40;20" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+                <span class="scroll-text">Scroll</span>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About</h2>
+            <p>I'm a software engineer with a passion for creating robust, scalable systems. I work across the full stack, from designing database architectures to crafting user interfaces that people actually want to use.</p>
+            
+            <p>Currently focused on distributed systems, API design, and developer tooling. I believe in writing code that's not just functional, but maintainable and clear.</p>
+            
+            <p>When I'm not coding, you'll find me exploring new technologies, contributing to open source projects, or thinking about better ways to solve complex problems.</p>
+        </section>
+
+        <section id="work">
+            <h2>Work & Projects</h2>
+            <div class="project-list">
+                <div class="project" data-tilt>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Trading Systems Platform</h3>
+                            <div class="project-tech">
+                                <span class="tech-tag" data-category="backend">Java</span>
+                                <span class="tech-tag" data-category="backend">Oracle</span>
+                                <span class="tech-tag" data-category="backend">Messaging</span>
+                            </div>
+                        </div>
+                        <p>High-performance trading infrastructure handling millions of transactions. Built with Java, Oracle, and distributed messaging systems.</p>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <div class="stat-visualization">
+                                    <svg class="stat-chart" width="60" height="60" viewBox="0 0 60 60">
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#D3DAD9" stroke-width="3" opacity="0.3"/>
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#715A5A" stroke-width="3" 
+                                                stroke-dasharray="157" stroke-dashoffset="157" 
+                                                stroke-linecap="round" transform="rotate(-90 30 30)" class="stat-progress"/>
+                                    </svg>
+                                    <div class="stat-content">
+                                        <span class="stat-number">1M+</span>
+                                        <span class="stat-label">Transactions</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-visualization">
+                                    <svg class="stat-chart" width="60" height="60" viewBox="0 0 60 60">
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#D3DAD9" stroke-width="3" opacity="0.3"/>
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#44444E" stroke-width="3" 
+                                                stroke-dasharray="157" stroke-dashoffset="157" 
+                                                stroke-linecap="round" transform="rotate(-90 30 30)" class="stat-progress" data-progress="99"/>
+                                    </svg>
+                                    <div class="stat-content">
+                                        <span class="stat-number">99.9%</span>
+                                        <span class="stat-label">Uptime</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-hover-bg"></div>
+                </div>
+                
+                <div class="project" data-tilt>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Developer Tooling Suite</h3>
+                            <div class="project-tech">
+                                <span class="tech-tag" data-category="devops">DevOps</span>
+                                <span class="tech-tag" data-category="devops">Automation</span>
+                                <span class="tech-tag" data-category="devops">Monitoring</span>
+                            </div>
+                        </div>
+                        <p>Internal tools for deployment automation and monitoring. Reduced deployment times by 70% across multiple teams.</p>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <div class="stat-visualization">
+                                    <svg class="stat-chart" width="60" height="60" viewBox="0 0 60 60">
+                                        <rect x="10" y="45" width="40" height="6" rx="3" fill="#D3DAD9" opacity="0.3"/>
+                                        <rect x="10" y="45" width="0" height="6" rx="3" fill="#715A5A" class="stat-bar" data-progress="70"/>
+                                    </svg>
+                                    <div class="stat-content">
+                                        <span class="stat-number">70%</span>
+                                        <span class="stat-label">Time Saved</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-visualization">
+                                    <svg class="stat-chart" width="60" height="60" viewBox="0 0 60 60">
+                                        <g class="stat-dots"></g>
+                                    </svg>
+                                    <div class="stat-content">
+                                        <span class="stat-number">15+</span>
+                                        <span class="stat-label">Teams</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-hover-bg"></div>
+                </div>
+                
+                <div class="project" data-tilt>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>API Gateway Service</h3>
+                            <div class="project-tech">
+                                <span class="tech-tag" data-category="backend">Microservices</span>
+                                <span class="tech-tag" data-category="backend">Auth</span>
+                                <span class="tech-tag" data-category="backend">Rate Limiting</span>
+                            </div>
+                        </div>
+                        <p>Microservices gateway with authentication, rate limiting, and monitoring. Serves 10M+ requests daily with 99.9% uptime.</p>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <div class="stat-visualization">
+                                    <svg class="stat-chart" width="60" height="60" viewBox="0 0 60 60">
+                                        <path d="M10,50 Q30,10 50,50" fill="none" stroke="#D3DAD9" stroke-width="2" opacity="0.3"/>
+                                        <path d="M10,50 Q30,10 50,50" fill="none" stroke="#37353E" stroke-width="2" 
+                                              stroke-dasharray="80" stroke-dashoffset="80" class="stat-wave"/>
+                                    </svg>
+                                    <div class="stat-content">
+                                        <span class="stat-number">10M+</span>
+                                        <span class="stat-label">Requests/Day</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-visualization">
+                                    <svg class="stat-chart" width="60" height="60" viewBox="0 0 60 60">
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#D3DAD9" stroke-width="3" opacity="0.3"/>
+                                        <circle cx="30" cy="30" r="25" fill="none" stroke="#44444E" stroke-width="3" 
+                                                stroke-dasharray="157" stroke-dashoffset="157" 
+                                                stroke-linecap="round" transform="rotate(-90 30 30)" class="stat-progress" data-progress="99"/>
+                                    </svg>
+                                    <div class="stat-content">
+                                        <span class="stat-number">99.9%</span>
+                                        <span class="stat-label">Uptime</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-hover-bg"></div>
+                </div>
+                
+                <div class="project" data-tilt>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3>Data Processing Pipeline</h3>
+                            <div class="project-tech">
+                                <span class="tech-tag" data-category="backend">Kafka</span>
+                                <span class="tech-tag" data-category="backend">Python</span>
+                                <span class="tech-tag" data-category="backend">Real-time</span>
+                            </div>
+                        </div>
+                        <p>Real-time data ingestion and processing system using Apache Kafka and Python. Processes 100TB+ of data monthly.</p>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <span class="stat-number">100TB+</span>
+                                <span class="stat-label">Data/Month</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">Real-time</span>
+                                <span class="stat-label">Processing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-hover-bg"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Let's build something together.</p>
+            <div class="contact-links">
+                <a href="mailto:hello@mohammedumair.dev" class="contact-link">hello@mohammedumair.dev</a>
+                <a href="https://github.com/mohammedumair" class="contact-link">GitHub</a>
+                <a href="https://linkedin.com/in/mohammedumair" class="contact-link">LinkedIn</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Mohammed Umair</p>
+    </footer>
+
+    <!-- JavaScript for Interactive Features -->
+    <script src="script.js"></script>
+</body>
+</html>
